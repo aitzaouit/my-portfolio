@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brahim Ait Zaouit | CV 2026</title>
+    <!-- استدعاء خطوط عصرية للغة العربية واللاتينية -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* =========================================
+           متغيرات النظام (CSS Variables)
+           ========================================= */
+        :root {
+            --bg-color-1: #0f172a;
+            --bg-color-2: #1e1b4b;
+            --accent-glow: #38bdf8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --font-latin: 'Inter', sans-serif;
+            --font-arabic: 'Tajawal', sans-serif;
+            
+            /* Fluid Typography - خطوط مرنة تتكيف مع الشاشة */
+            --fs-h1: clamp(2.5rem, 5vw, 4rem);
+            --fs-h2: clamp(1.8rem, 3vw, 2.5rem);
+            --fs-p: clamp(1rem, 1.5vw, 1.125rem);
+        }
+
+        /* =========================================
+           إعدادات عامة
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* خلفية متدرجة عصرية مع حركة خفيفة */
+            background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-latin);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* =========================================
+           تخصيص شريط التمرير (Custom Scrollbar)
+           ========================================= */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color-1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-glow);
+        }
+
+        /* تغيير الخط عند تحويل الصفحة للعربية */
+        html[lang="ar"] body {
+            font-family: var(--font-arabic);
+        }
+
+        /* =========================================
+           الرأس العلوي (Top Header)
+           ========================================= */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .header-brand span {
+            color: var(--accent-glow);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.25rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.35rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--accent-glow);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-pdf {
+            background: linear-gradient(45deg, #10b981, #059669);
+            border: none;
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        /* =========================================
+           زر التقنيات (Tech Button) و النافذة المنبثقة (Modal)
+           ========================================= */
+        .btn-tech {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-tech:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--bg-color-1);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            inset-inline-end: 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-glow);
+        }
+
+        /* تحكم ذكي في لغة النافذة المنبثقة باستخدام CSS فقط */
+        .modal-lang { display: none; }
+        html[lang="en"] .modal-lang.en { display: block; }
+        html[lang="fr"] .modal-lang.fr { display: block; }
+        html[lang="ar"] .modal-lang.ar { display: block; }
+
+        .tech-list {
+            list-style: none;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tech-list li::before {
+            content: '⚡';
+        }
+
+        /* =========================================
+           تجاوب الرأس العلوي مع الهواتف الذكية (Responsive Header)
+           ========================================= */
+        @media (max-width: 768px) {
+            .top-header {
+                padding: 0.8rem 1rem;
+            }
+            .header-brand {
+                display: none;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            .btn-text {
+                display: none;
+            }
+            .btn-pdf, .btn-tech {
+                padding: 0.6rem;
+                justify-content: center;
+            }
+        }
+
+        /* =========================================
+           حاويات اللغات (Main Tags)
+           ========================================= */
+        .lang-container {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 2rem 2rem;
+        }
+
+        .lang-container.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           التصميم الزجاجي للبطاقات والأقسام
+           ========================================= */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* =========================================
+           تصميم قسم الـ Hero (الصورة والمعلومات)
+           ========================================= */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            flex-shrink: 0;
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(45deg, var(--accent-glow), #a855f7);
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.6;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.4; filter: blur(15px); }
+            100% { opacity: 0.8; filter: blur(25px); }
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-content h1 {
+            font-size: var(--fs-h1);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content h2 {
+            font-size: var(--fs-h2);
+            color: var(--accent-glow);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-list li a, .contact-list li span {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-list li a:hover {
+            color: var(--accent-glow);
+        }
+
+        /* =========================================
+           تصميم القوائم والأقسام الداخلية
+           ========================================= */
+        .section-title {
+            font-size: var(--fs-h2);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 2px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--accent-glow), transparent);
+        }
+        
+        html[lang="ar"] .section-title::after {
+            background: linear-gradient(to left, var(--accent-glow), transparent);
+        }
+
+        .timeline-list {
+            list-style: none;
+            position: relative;
+            padding-inline-start: 1.5rem; 
+        }
+
+        .timeline-list::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--glass-border);
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: -1.85rem;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .timeline-date {
+            color: var(--accent-glow);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--accent-glow);
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           فئات الأنيميشن
+           ========================================= */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           تذييل الصفحة (Footer)
+           ========================================= */
+        .cv-footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+        }
+
+        /* =========================================
+           إعدادات الطباعة العادية و PDF
+           ========================================= */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .top-header, .lang-switcher, .btn-pdf, .btn-tech, .cv-footer, .hero-image-container::before {
+                display: none !important;
+            }
+            .glass-card {
+                background: none;
+                border: 1px solid #ccc;
+                box-shadow: none;
+                color: #000;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .text-secondary, .contact-list li a, .contact-list li span, p, h1, h2, h3, .timeline-date, .skill-tag {
+                color: #000 !important;
+                -webkit-text-fill-color: #000 !important;
+            }
+            .lang-container {
+                padding-top: 0;
+                display: block !important;
+                opacity: 1 !important;
+            }
+            .lang-container:not(.active) {
+                display: none !important;
+            }
+        }
+
+        /* تنسيقات إضافية خاصة بالـ PDF المخفي لضمان جودة الألوان وعدم القص */
+        #pdf-temp-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1000px; /* العرض الأمثل للحفاظ على الجودة */
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            color: #f8fafc;
+            padding: 2rem;
+            z-index: 1999; /* أسفل شاشة التحميل مباشرة */
+        }
+        
+        #pdf-temp-container .lang-container {
+            display: block !important;
+            opacity: 1 !important;
+            transform: none !important;
+            padding: 0 !important;
+        }
+        
+        /* مؤشر التحميل الخاص بالـ PDF */
+        #pdf-loader-box {
+            text-align: center;
+        }
+        #pdf-loader-box h2 {
+            color: var(--accent-glow);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الرأس العلوي (Header) -->
+    <header class="top-header">
+        <div class="header-brand">
+            Brahim<span>CV</span>
+        </div>
+        <div class="header-actions">
+            <nav class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                <button class="lang-btn" onclick="switchLanguage('fr')">FR</button>
+                <button class="lang-btn" onclick="switchLanguage('ar')">عربي</button>
+            </nav>
+            <button class="btn-tech" onclick="openTechModal()" title="Technology Info">
+                💡 <span class="btn-text">Info</span>
+            </button>
+            <button class="btn-pdf" onclick="downloadPDF()" title="Download PDF">
+                📄 <span class="btn-text">PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- شاشة التحميل العائمة أثناء عمل الـ PDF -->
+    <div id="pdf-loader" class="modal-overlay">
+        <div id="pdf-loader-box" class="modal-box" style="transform: scale(1);">
+            <h2>⏳ Génération du PDF...</h2>
+            <p style="color: var(--text-secondary);">Veuillez patienter quelques secondes.</p>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- النسخة الإنجليزية -->
+    <!-- ================================================================= -->
+    <main id="lang-en" class="lang-container active">
+        <header id="hero-en" class="glass-card hero-section reveal-item">
+            <div class="hero-image-container">
+                <img src="https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp&background=38bdf8&color=fff&size=200" alt="Profile Photo" class="hero-image">
+            </div>
+            <div class="hero-content">
+                <h1>Brahim Ait Zaouit</h1>
+                <h2>Biology & Geology University Student</h2>
+                <p>Sidi Mohamed Ben Abdellah University, Fes. Passionate about marketing, sales, and web development (HTML/CSS/JS). I combine scientific curiosity with an entrepreneurial spirit, currently planning to launch my own ready-to-wear clothing brand.</p>
+                <ul class="contact-list">
+                    <li><a href="mailto:brahimaitzaouit3@gmail.com">📧 brahimaitzaouit3@gmail.com</a></li>
+                    <li><span>📅 24/06/2005</span></li>
+                    <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 LinkedIn</a></li>
+                    <li><a href="https://github.com/aitzaouit" target="_blank">💻 GitHub</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <section id="experience-en" class="glass-card reveal-item">
+            <h2 class="section-title">Professional Experience</h2>
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <span class="timeline-date">2024 - Present</span>
+                    <h3>Retail Sales Assistant (Part-time)</h3>
+                    <p>Family Retail Store. Assisting customers and managing daily retail operations in parallel with my academic studies.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2022 - 2024</span>
+                    <h3>Inventory Manager (Part-time)</h3>
+                    <p>Family Business. Tracked incoming goods from suppliers and managed the distribution of inventory to family-owned stores during spare time.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2019 - 2022</span>
+                    <h3>Warehouse Assistant (Part-time)</h3>
+                    <p>Family Business. Responsible for warehouse organization and stock handling during school holidays and weekends.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education-en" class="glass-card reveal-item">
+            <h2 class="section-title">Academic Background</h2>
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <span class="timeline-date">2025 - Present</span>
+                    <h3>University Student (Biology & Geology)</h3>
+                    <p>Sidi Mohamed Ben Abdellah University, Fes. Developing analytical and scientific research skills.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2024 - 2025</span>
+                    <h3>Baccalaureate in Life and Earth Sciences (SVT)</h3>
+                    <p>Graduated with a solid foundation in natural sciences.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="skills-en" class="glass-card reveal-item">
+            <h2 class="section-title">Skills</h2>
+            <ul class="skills-grid">
+                <li class="skill-tag">Marketing & Sales</li>
+                <li class="skill-tag">HTML5 / CSS3</li>
+                <li class="skill-tag">Vanilla JavaScript</li>
+                <li class="skill-tag">Inventory Management</li>
+                <li class="skill-tag">Retail Operations</li>
+                <li class="skill-tag">Time Management</li>
+            </ul>
+        </section>
+
+        <section id="activities-en" class="glass-card reveal-item">
+            <h2 class="section-title">Extracurricular Activities & Interests</h2>
+            <p>Designing and building static web pages in my free time. Actively planning and researching for the launch of a future ready-to-wear fashion brand.</p>
+        </section>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- النسخة الفرنسية -->
+    <!-- ================================================================= -->
+    <main id="lang-fr" class="lang-container">
+        <header id="hero-fr" class="glass-card hero-section reveal-item">
+            <div class="hero-image-container">
+                <img src="https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp&background=38bdf8&color=fff&size=200" alt="Photo de profil" class="hero-image">
+            </div>
+            <div class="hero-content">
+                <h1>Brahim Ait Zaouit</h1>
+                <h2>Étudiant en Biologie et Géologie</h2>
+                <p>Université Sidi Mohamed Ben Abdellah, Fès. Passionné par le marketing, la vente et le développement web statique. Doté d'un esprit d'entreprise, je travaille actuellement sur le lancement de ma propre marque de vêtements prêt-à-porter.</p>
+                <ul class="contact-list">
+                    <li><a href="mailto:brahimaitzaouit3@gmail.com">📧 brahimaitzaouit3@gmail.com</a></li>
+                    <li><span>📅 24/06/2005</span></li>
+                    <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 LinkedIn</a></li>
+                    <li><a href="https://github.com/aitzaouit" target="_blank">💻 GitHub</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <section id="experience-fr" class="glass-card reveal-item">
+            <h2 class="section-title">Expérience Professionnelle</h2>
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <span class="timeline-date">2024 - Présent</span>
+                    <h3>Assistant de Vente au Détail (À temps partiel)</h3>
+                    <p>Entreprise Familiale. Gestion des ventes et conseil client en magasin, réalisé en parallèle de mes études universitaires.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2022 - 2024</span>
+                    <h3>Responsable d'Inventaire (À temps partiel)</h3>
+                    <p>Entreprise Familiale. Suivi des marchandises reçues des fournisseurs et gestion des expéditions vers nos magasins pendant mon temps libre.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2019 - 2022</span>
+                    <h3>Manutentionnaire d'Entrepôt (À temps partiel)</h3>
+                    <p>Entreprise Familiale. Organisation des stocks et maintien de l'entrepôt durant les week-ends et vacances scolaires.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education-fr" class="glass-card reveal-item">
+            <h2 class="section-title">Formation Académique</h2>
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <span class="timeline-date">2025 - Présent</span>
+                    <h3>Étudiant en Biologie et Géologie</h3>
+                    <p>Université Sidi Mohamed Ben Abdellah, Fès. Développement de compétences analytiques et de recherche scientifique.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2024 - 2025</span>
+                    <h3>Baccalauréat Sciences de la Vie et de la Terre (SVT)</h3>
+                    <p>Obtention du diplôme avec des bases solides en sciences naturelles.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="skills-fr" class="glass-card reveal-item">
+            <h2 class="section-title">Compétences</h2>
+            <ul class="skills-grid">
+                <li class="skill-tag">Marketing & Vente</li>
+                <li class="skill-tag">HTML5 / CSS3</li>
+                <li class="skill-tag">Vanilla JS</li>
+                <li class="skill-tag">Gestion des Stocks</li>
+                <li class="skill-tag">Commerce de Détail</li>
+                <li class="skill-tag">Gestion du Temps</li>
+            </ul>
+        </section>
+
+        <section id="activities-fr" class="glass-card reveal-item">
+            <h2 class="section-title">Activités & Intérêts</h2>
+            <p>Conception et développement de pages web statiques durant mon temps libre. Planification et étude de marché pour la création d'une future marque de mode.</p>
+        </section>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- النسخة العربية -->
+    <!-- ================================================================= -->
+    <main id="lang-ar" class="lang-container">
+        <header id="hero-ar" class="glass-card hero-section reveal-item">
+            <div class="hero-image-container">
+                <img src="https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp?name=إبراهيم+آيت+زاويت&background=38bdf8&color=fff&size=200" alt="صورة شخصية" class="hero-image">
+            </div>
+            <div class="hero-content">
+                <h1>إبراهيم آيت زاويت</h1>
+                <h2>طالب جامعي تخصص بيولوجيا وجيولوجيا</h2>
+                <p>جامعة سيدي محمد بن عبد الله، فاس. أجمع بين دراسة العلوم وشغفي الكبير بالتسويق، المبيعات، وتطوير الويب. أمتلك روحاً ريادية وأعمل حالياً على التخطيط لإطلاق علامتي التجارية الخاصة للملابس الجاهزة.</p>
+                <ul class="contact-list">
+                    <li><a href="mailto:brahimaitzaouit3@gmail.com">📧 brahimaitzaouit3@gmail.com</a></li>
+                    <li><span>📅 24/06/2005</span></li>
+                    <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 LinkedIn</a></li>
+                    <li><a href="https://github.com/aitzaouit" target="_blank">💻 GitHub</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <section id="experience-ar" class="glass-card reveal-item">
+            <h2 class="section-title">الخبرة المهنية</h2>
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <span class="timeline-date">2024 - الحاضر</span>
+                    <h3>مساعد بيع بالتجزئة (دوام جزئي)</h3>
+                    <p>متجر عائلي. إدارة عمليات البيع اليومية وخدمة العملاء بالموازاة مع جدولي الدراسي الجامعي.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2022 - 2024</span>
+                    <h3>مسؤول جرد المخزون (دوام جزئي)</h3>
+                    <p>مشروع عائلي. تتبع وجرد السلع الواردة من الموردين وإدارة توزيعها على المتاجر التابعة للعائلة خلال أوقات الفراغ.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2019 - 2022</span>
+                    <h3>عامل مستودع (دوام جزئي)</h3>
+                    <p>مشروع عائلي. تنظيم المستودع والمخزون خلال العطل المدرسية وعطلات نهاية الأسبوع.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education-ar" class="glass-card reveal-item">
+            <h2 class="section-title">التكوين الأكاديمي</h2>
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <span class="timeline-date">2025 - الحاضر</span>
+                    <h3>طالب جامعي - بيولوجيا وجيولوجيا</h3>
+                    <p>جامعة سيدي محمد بن عبد الله، فاس. تطوير مهارات التحليل والبحث العلمي.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2024 - 2025</span>
+                    <h3>شهادة البكالوريا - مسلك علوم الحياة والأرض</h3>
+                    <p>تخرجت بأساس متين في العلوم الطبيعية.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="skills-ar" class="glass-card reveal-item">
+            <h2 class="section-title">المهارات (Compétences)</h2>
+            <ul class="skills-grid">
+                <li class="skill-tag">التسويق والمبيعات</li>
+                <li class="skill-tag">تطوير الويب (HTML/CSS)</li>
+                <li class="skill-tag">Vanilla JS</li>
+                <li class="skill-tag">إدارة وتتبع المخزون</li>
+                <li class="skill-tag">ريادة الأعمال</li>
+                <li class="skill-tag">إدارة الوقت بفعالية</li>
+            </ul>
+        </section>
+
+        <section id="activities-ar" class="glass-card reveal-item">
+            <h2 class="section-title">الأنشطة والاهتمامات</h2>
+            <p>أقضي وقت فراغي في تصميم وبرمجة صفحات ويب ثابتة، بالإضافة إلى التخطيط وعمل دراسات سوق لإطلاق علامة تجارية مستقبلية للملابس الجاهزة.</p>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="cv-footer">
+        <p>© 2026 Brahim Ait Zaouit. Built with passion & Code.</p>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- النافذة المنبثقة للتقنيات (Tech Info Modal) -->
+    <!-- ================================================================= -->
+    <div id="techModal" class="modal-overlay" onclick="closeTechModalOutside(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeTechModal()">✖</button>
+            
+            <!-- النسخة الإنجليزية للنافذة -->
+            <div class="modal-lang en">
+                <h2 class="section-title">Behind the Code 👨‍💻</h2>
+                <p>This interactive CV was built using modern 2026 web standards, without heavy frameworks, to ensure maximum performance and creativity.</p>
+                
+                <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Technologies Used:</h3>
+                <ul class="tech-list">
+                    <li><strong>HTML5:</strong> Semantic and accessible structure.</li>
+                    <li><strong>CSS3 (Advanced):</strong> Custom Variables, Fluid Typography <code>clamp()</code>, Flexbox/Grid, and Logical Properties for seamless LTR/RTL support.</li>
+                    <li><strong>Glassmorphism:</strong> UI design trend utilizing <code>backdrop-filter</code> for frosted glass effects.</li>
+                    <li><strong>Vanilla JavaScript (ES6+):</strong> Logic for language switching and modal handling.</li>
+                    <li><strong>Intersection Observer API:</strong> For performant scroll-triggered animations.</li>
+                    <li><strong>html2pdf.js:</strong> Client-side library to export specific DOM elements to PDF securely.</li>
+                </ul>
+
+                <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Development Phases:</h3>
+                <ol style="margin-inline-start: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Architecture:</strong> Designing a unified file structure (HTML+CSS+JS).</li>
+                    <li><strong>Styling:</strong> Applying the futuristic Glassmorphism theme.</li>
+                    <li><strong>i18n (Translation):</strong> Creating isolated <code>&lt;main&gt;</code> tags for EN, FR, AR, controlled dynamically by JS.</li>
+                    <li><strong>PDF Export Feature:</strong> Implementing a background cloning technique to export the French version accurately without disrupting the user view.</li>
+                </ol>
+            </div>
+
+            <!-- النسخة الفرنسية للنافذة -->
+            <div class="modal-lang fr">
+                <h2 class="section-title">Derrière le Code 👨‍💻</h2>
+                <p>Ce CV interactif a été conçu en utilisant les standards web modernes de 2026, sans frameworks lourds, pour garantir des performances et une créativité maximales.</p>
+                
+                <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Technologies Utilisées :</h3>
+                <ul class="tech-list">
+                    <li><strong>HTML5 :</strong> Structure sémantique et accessible.</li>
+                    <li><strong>CSS3 (Avancé) :</strong> Variables personnalisées, Typographie fluide <code>clamp()</code>, Propriétés logiques pour une transition LTR/RTL fluide.</li>
+                    <li><strong>Glassmorphisme :</strong> Tendance de conception UI utilisant <code>backdrop-filter</code> pour des effets de verre dépoli.</li>
+                    <li><strong>Vanilla JavaScript (ES6+) :</strong> Logique pour le changement de langue et la gestion de la popup.</li>
+                    <li><strong>Intersection Observer API :</strong> Pour des animations fluides déclenchées par le défilement.</li>
+                    <li><strong>html2pdf.js :</strong> Bibliothèque côté client pour exporter des éléments DOM spécifiques en PDF.</li>
+                </ul>
+
+                <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Phases de Développement :</h3>
+                <ol style="margin-inline-start: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Architecture :</strong> Conception d'une structure de fichier unifiée (HTML+CSS+JS).</li>
+                    <li><strong>Design :</strong> Application du thème futuriste Glassmorphism.</li>
+                    <li><strong>i18n (Traduction) :</strong> Création de balises <code>&lt;main&gt;</code> isolées pour EN, FR, AR, contrôlées dynamiquement.</li>
+                    <li><strong>Fonctionnalité d'export PDF :</strong> Implémentation d'une technique de clonage en arrière-plan pour exporter la version française sans perturber la vue de l'utilisateur.</li>
+                </ol>
+            </div>
+
+            <!-- النسخة العربية للنافذة -->
+            <div class="modal-lang ar">
+                <h2 class="section-title">ما وراء الكود 👨‍💻</h2>
+                <p>تم بناء هذه السيرة الذاتية التفاعلية باستخدام أحدث معايير الويب لعام 2026، بدون استخدام أطر عمل (Frameworks) ثقيلة، لضمان أقصى درجات الأداء والإبداع.</p>
+                
+                <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">التقنيات المستخدمة:</h3>
+                <ul class="tech-list">
+                    <li><strong>HTML5:</strong> بناء هيكل دلالي يدعم سهولة الوصول.</li>
+                    <li><strong>CSS3 (متقدم):</strong> متغيرات النظام (Variables)، الخطوط المرنة <code>clamp()</code>، الخصائص المنطقية (Logical Properties) لدعم التبديل السلس بين اليمين واليسار (LTR/RTL).</li>
+                    <li><strong>Glassmorphism:</strong> تأثيرات الزجاج الشفاف باستخدام <code>backdrop-filter</code> لبناء واجهة عصرية.</li>
+                    <li><strong>Vanilla JavaScript (ES6+):</strong> البرمجة الوظيفية للتحكم في تبديل اللغات والنوافذ المنبثقة.</li>
+                    <li><strong>Intersection Observer API:</strong> نظام مراقبة لإنشاء تأثيرات حركية عند النزول في الصفحة بأداء عالي.</li>
+                    <li><strong>html2pdf.js:</strong> مكتبة لتصدير أجزاء محددة من الصفحة إلى ملف PDF بجودة عالية ودون تشويه.</li>
+                </ul>
+
+                <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">مراحل التطوير:</h3>
+                <ol style="margin-inline-start: 1.5rem; margin-top: 1rem; padding-inline-start: 1.5rem;">
+                    <li><strong>الهندسة (Architecture):</strong> تصميم هيكل موحد (HTML+CSS+JS) داخل ملف واحد.</li>
+                    <li><strong>التصميم (Styling):</strong> تطبيق سمة Glassmorphism العصرية.</li>
+                    <li><strong>تعدد اللغات (i18n):</strong> إنشاء حاويات <code>&lt;main&gt;</code> مستقلة لكل لغة والتحكم فيها ديناميكيًا عبر جافاسكريبت.</li>
+                    <li><strong>ميزة تصدير PDF:</strong> برمجة تقنية "الاستنساخ المخفي" لتصدير النسخة الفرنسية بدقة متناهية دون تعطيل واجهة المستخدم.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- ملف جافاسكريبت (Vanilla JavaScript) -->
+    <!-- ================================================================= -->
+    <script>
+        /**
+         * دالة تبديل اللغة
+         */
+        function switchLanguage(lang) {
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(lang) || (lang === 'ar' && btn.textContent === 'عربي')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            const htmlTag = document.documentElement;
+            htmlTag.setAttribute('lang', lang);
+            
+            if (lang === 'ar') {
+                htmlTag.setAttribute('dir', 'rtl');
+            } else {
+                htmlTag.setAttribute('dir', 'ltr');
+            }
+
+            const containers = document.querySelectorAll('.lang-container');
+            containers.forEach(container => {
+                container.classList.remove('active');
+            });
+
+            const activeContainer = document.getElementById(`lang-${lang}`);
+            if (activeContainer) {
+                setTimeout(() => {
+                    activeContainer.classList.add('active');
+                    resetAnimations();
+                }, 100);
+            }
+        }
+
+        /**
+         * Intersection Observer (تأثيرات حركية عند النزول)
+         */
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15 
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        function resetAnimations() {
+            const revealElements = document.querySelectorAll('.lang-container.active .reveal-item');
+            revealElements.forEach(el => {
+                el.classList.remove('visible'); 
+                setTimeout(() => {
+                    observer.observe(el);
+                }, 50);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            resetAnimations();
+        });
+
+        /**
+         * دالة تحميل السيرة الذاتية بصيغة PDF
+         */
+        function downloadPDF() {
+            // إظهار شاشة الانتظار
+            const loader = document.getElementById('pdf-loader');
+            loader.classList.add('active');
+
+            const frElement = document.getElementById('lang-fr');
+            const clone = frElement.cloneNode(true);
+            
+            // إصلاح لتجنب انعكاس النصوص
+            clone.setAttribute('dir', 'ltr');
+            clone.setAttribute('lang', 'fr');
+
+            const tempContainer = document.createElement('div');
+            tempContainer.id = 'pdf-temp-container';
+            tempContainer.appendChild(clone);
+            
+            // إزالة جميع فئات الإخفاء والحركة من النسخة المستنسخة
+            const revealItems = clone.querySelectorAll('.reveal-item');
+            revealItems.forEach(item => {
+                item.classList.remove('reveal-item');
+                item.classList.add('visible'); 
+                item.style.opacity = '1';
+                item.style.transform = 'none';
+                item.style.transition = 'none'; 
+            });
+
+            document.body.appendChild(tempContainer);
+
+            // منع النزول في الصفحة الأصلية أثناء إنشاء الملف
+            document.body.style.overflow = 'hidden';
+
+            // تأخير 500 ملي ثانية للسماح للمتصفح برسم العنصر بشكل كامل أسفل شاشة الانتظار
+            setTimeout(() => {
+                const opt = {
+                    margin:       0, // الحواف تم إعدادها بالـ CSS الداخلي
+                    filename:     'CV_Brahim_Ait_Zaouit_FR.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, useCORS: true, letterRendering: true, windowWidth: 1000 }, 
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak:    { mode: ['css', 'legacy'] } 
+                };
+
+                html2pdf().set(opt).from(tempContainer).save().then(() => {
+                    // التنظيف بعد الانتهاء بنجاح
+                    document.body.removeChild(tempContainer);
+                    loader.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }).catch(err => {
+                    // في حال وقوع خطأ
+                    console.error("PDF Generation Error: ", err);
+                    document.body.removeChild(tempContainer);
+                    loader.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    alert("عذراً، حدث خطأ أثناء إنشاء ملف الـ PDF.");
+                });
+            }, 500);
+        }
+
+        /**
+         * دوال التحكم في النافذة المنبثقة (Tech Modal)
+         */
+        function openTechModal() {
+            document.getElementById('techModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTechModal() {
+            document.getElementById('techModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeTechModalOutside(event) {
+            if (event.target.id === 'techModal') {
+                closeTechModal();
+            }
+        }
+    </script>
+</body>
+</html>
