@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Brahim Ait Zaouit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color-1: #0f172a;
+            --bg-color-2: #1e1b4b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-glow: #38bdf8;
+            --glass-bg: rgba(30, 41, 59, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-latin: 'Inter', sans-serif;
+            --font-arabic: 'Tajawal', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-latin);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        html[lang="ar"] body {
+            font-family: var(--font-arabic);
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(white, transparent 10%) 0 0/1em 1em,
+                        radial-gradient(white, transparent 10%) 0.5em 0.5em/1em 1em;
+            background-size: 150px 150px;
+            opacity: 0.15;
+            animation: moveStars 60s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .ambient-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            direction: ltr !important;
+        }
+
+        .header-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .header-brand span {
+            color: var(--accent-glow);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.25rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.35rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--accent-glow);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        .error-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3.5rem 2rem;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(56, 189, 248, 0.3));
+            margin-bottom: 1rem;
+            user-select: none;
+            letter-spacing: -2px;
+        }
+
+        .error-message {
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .error-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--accent-glow), #a855f7);
+            border: none;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-home:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.6), 0 0 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .error-footer {
+            position: absolute;
+            bottom: 2rem;
+            color: rgba(148, 163, 184, 0.6);
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            .error-title {
+                font-size: 1.6rem;
+            }
+            .error-desc {
+                font-size: 1rem;
+            }
+            .top-header {
+                justify-content: center;
+            }
+            .header-brand {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="ambient-glow"></div>
+
+    <header class="top-header">
+        <div class="header-brand">
+            Brahim<span>CV</span>
+        </div>
+        <nav class="lang-switcher">
+            <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="switchLanguage('fr')">FR</button>
+            <button class="lang-btn" onclick="switchLanguage('ar')">AR</button>
+        </nav>
+    </header>
+
+    <main class="error-container">
+        <div class="error-code">404</div>
+
+        <div id="msg-en" class="error-message active">
+            <h1 class="error-title">Lost in Space?</h1>
+            <p class="error-desc">The page you are looking for doesn't exist, has been removed, or is temporarily unavailable.</p>
+            <a href="index.html" class="btn-home">🚀 Return Home</a>
+        </div>
+
+        <div id="msg-fr" class="error-message">
+            <h1 class="error-title">Perdu dans l'espace ?</h1>
+            <p class="error-desc">La page que vous recherchez n'existe pas, a été supprimée ou est temporairement indisponible.</p>
+            <a href="index.html" class="btn-home">🚀 Retour à l'accueil</a>
+        </div>
+
+        <div id="msg-ar" class="error-message">
+            <h1 class="error-title">ضائع في الفضاء؟</h1>
+            <p class="error-desc">الصفحة التي تبحث عنها غير موجودة، تم حذفها، أو أنها غير متاحة مؤقتاً.</p>
+            <a href="index.html" class="btn-home">🚀 العودة للرئيسية</a>
+        </div>
+    </main>
+
+    <footer class="error-footer">
+        <p>© 2026 Brahim Ait Zaouit</p>
+    </footer>
+
+    <script>
+        function switchLanguage(lang) {
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(lang)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            const htmlTag = document.documentElement;
+            htmlTag.setAttribute('lang', lang);
+            if (lang === 'ar') {
+                htmlTag.setAttribute('dir', 'rtl');
+            } else {
+                htmlTag.setAttribute('dir', 'ltr');
+            }
+
+            const messages = document.querySelectorAll('.error-message');
+            messages.forEach(msg => msg.classList.remove('active'));
+
+            const targetMsg = document.getElementById(`msg-${lang}`);
+            if (targetMsg) {
+                targetMsg.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
