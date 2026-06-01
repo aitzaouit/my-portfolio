@@ -4,16 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brahim Ait Zaouit | CV 2026</title>
-    <!-- استدعاء خطوط عصرية للغة العربية واللاتينية -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
     
-    <!-- استدعاء مكتبة html2pdf -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
-        /* =========================================
-           متغيرات النظام (CSS Variables)
-           ========================================= */
+        
         :root {
             --bg-color-1: #0f172a;
             --bg-color-2: #1e1b4b;
@@ -24,16 +21,12 @@
             --text-secondary: #94a3b8;
             --font-latin: 'Inter', sans-serif;
             --font-arabic: 'Tajawal', sans-serif;
-            
-            /* Fluid Typography - خطوط مرنة تتكيف مع الشاشة */
+
             --fs-h1: clamp(2.5rem, 5vw, 4rem);
             --fs-h2: clamp(1.8rem, 3vw, 2.5rem);
             --fs-p: clamp(1rem, 1.5vw, 1.125rem);
         }
 
-        /* =========================================
-           إعدادات عامة
-           ========================================= */
         * {
             margin: 0;
             padding: 0;
@@ -41,7 +34,7 @@
         }
 
         body {
-            /* خلفية متدرجة عصرية مع حركة خفيفة */
+            
             background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
             background-attachment: fixed;
             color: var(--text-primary);
@@ -51,9 +44,6 @@
             transition: all 0.5s ease;
         }
 
-        /* =========================================
-           تخصيص شريط التمرير (Custom Scrollbar)
-           ========================================= */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -68,14 +58,10 @@
             background: var(--accent-glow);
         }
 
-        /* تغيير الخط عند تحويل الصفحة للعربية */
         html[lang="ar"] body {
             font-family: var(--font-arabic);
         }
 
-        /* =========================================
-           الرأس العلوي (Top Header)
-           ========================================= */
         .top-header {
             position: fixed;
             top: 0;
@@ -92,6 +78,7 @@
             align-items: center;
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
+            direction: ltr !important; 
         }
 
         .header-brand {
@@ -159,9 +146,6 @@
             box-shadow: 0 5px 20px rgba(16, 185, 129, 0.6);
         }
 
-        /* =========================================
-           زر التقنيات (Tech Button) و النافذة المنبثقة (Modal)
-           ========================================= */
         .btn-tech {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid var(--glass-border);
@@ -175,11 +159,20 @@
             align-items: center;
             gap: 0.5rem;
             transition: all 0.3s ease;
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
         }
 
         .btn-tech:hover {
             background: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            animation: none;
         }
 
         .modal-overlay {
@@ -204,19 +197,26 @@
         }
 
         .modal-box {
-            background: var(--bg-color-1);
-            border: 1px solid var(--glass-border);
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top-color: rgba(255, 255, 255, 0.3);
+            border-left-color: rgba(255, 255, 255, 0.3);
             border-radius: 24px;
             padding: 2.5rem;
             width: 100%;
-            max-width: 700px;
+            max-width: 800px; 
             max-height: 90vh;
             overflow-y: auto;
             position: relative;
             transform: translateY(30px) scale(0.95);
-            transition: transform 0.4s ease;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(56, 189, 248, 0.05);
         }
+
+        .modal-box::-webkit-scrollbar { width: 6px; }
+        .modal-box::-webkit-scrollbar-track { background: transparent; }
+        .modal-box::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+        .modal-box::-webkit-scrollbar-thumb:hover { background: var(--accent-glow); }
 
         .modal-overlay.active .modal-box {
             transform: translateY(0) scale(1);
@@ -226,19 +226,27 @@
             position: absolute;
             top: 1.5rem;
             inset-inline-end: 1.5rem;
-            background: transparent;
-            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
             color: var(--text-secondary);
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             cursor: pointer;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
         }
 
         .modal-close:hover {
-            color: var(--accent-glow);
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            transform: rotate(90deg);
         }
 
-        /* تحكم ذكي في لغة النافذة المنبثقة باستخدام CSS فقط */
         .modal-lang { display: none; }
         html[lang="en"] .modal-lang.en { display: block; }
         html[lang="fr"] .modal-lang.fr { display: block; }
@@ -246,24 +254,121 @@
 
         .tech-list {
             list-style: none;
-            margin-top: 1rem;
-            margin-bottom: 2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
         }
 
         .tech-list li {
-            margin-bottom: 0.8rem;
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .tech-list li::before {
-            content: '⚡';
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.25rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
-        /* =========================================
-           تجاوب الرأس العلوي مع الهواتف الذكية (Responsive Header)
-           ========================================= */
+        .tech-list li:hover {
+            background: rgba(56, 189, 248, 0.08);
+            border-color: var(--accent-glow);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
+        }
+
+        .tech-icon {
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .tech-list li:hover .tech-icon {
+            background: var(--accent-glow);
+            border-color: var(--accent-glow);
+            color: #fff;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .tech-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .tech-info strong {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .tech-info span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .phases-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            list-style: none;
+            counter-reset: phase-counter;
+        }
+
+        .phases-list li {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem 1.25rem 1.25rem 1.25rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            counter-increment: phase-counter;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .phases-list li:hover {
+            background: rgba(168, 85, 247, 0.08);
+            border-color: #a855f7;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.15);
+        }
+
+        .phases-list li::before {
+            content: counter(phase-counter);
+            position: absolute;
+            top: -14px;
+            inset-inline-start: 1.25rem;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(45deg, var(--accent-glow), #a855f7);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.4);
+            border: 2px solid var(--bg-color-1);
+            transition: all 0.3s ease;
+        }
+
+        .phases-list li:hover::before {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #a855f7;
+        }
+
         @media (max-width: 768px) {
             .top-header {
                 padding: 0.8rem 1rem;
@@ -282,11 +387,17 @@
                 padding: 0.6rem;
                 justify-content: center;
             }
+            .modal-box {
+                padding: 1.5rem;
+            }
+            .tech-list {
+                grid-template-columns: 1fr;
+            }
+            .phases-list {
+                grid-template-columns: 1fr;
+            }
         }
 
-        /* =========================================
-           حاويات اللغات (Main Tags)
-           ========================================= */
         .lang-container {
             display: none;
             opacity: 0;
@@ -303,9 +414,6 @@
             transform: translateY(0);
         }
 
-        /* =========================================
-           التصميم الزجاجي للبطاقات والأقسام
-           ========================================= */
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
@@ -326,9 +434,6 @@
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
         }
 
-        /* =========================================
-           تصميم قسم الـ Hero (الصورة والمعلومات)
-           ========================================= */
         .hero-section {
             display: flex;
             align-items: center;
@@ -405,9 +510,6 @@
             color: var(--accent-glow);
         }
 
-        /* =========================================
-           تصميم القوائم والأقسام الداخلية
-           ========================================= */
         .section-title {
             font-size: var(--fs-h2);
             margin-bottom: 1.5rem;
@@ -490,9 +592,6 @@
             transform: scale(1.05);
         }
 
-        /* =========================================
-           فئات الأنيميشن
-           ========================================= */
         .reveal-item {
             opacity: 0;
             transform: translateY(30px);
@@ -504,9 +603,6 @@
             transform: translateY(0);
         }
 
-        /* =========================================
-           تذييل الصفحة (Footer)
-           ========================================= */
         .cv-footer {
             text-align: center;
             padding: 2rem;
@@ -516,9 +612,6 @@
             margin-top: 4rem;
         }
 
-        /* =========================================
-           إعدادات الطباعة العادية و PDF
-           ========================================= */
         @media print {
             body {
                 background: #fff;
@@ -549,16 +642,16 @@
             }
         }
 
-        /* تنسيقات إضافية خاصة بالـ PDF المخفي لضمان جودة الألوان وعدم القص */
         #pdf-temp-container {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
-            width: 1000px; /* العرض الأمثل للحفاظ على الجودة */
+            width: 1000px; 
             background: linear-gradient(135deg, #0f172a, #1e1b4b);
             color: #f8fafc;
             padding: 2rem;
-            z-index: 1999; /* أسفل شاشة التحميل مباشرة */
+            z-index: 1000; 
+            pointer-events: none;
         }
         
         #pdf-temp-container .lang-container {
@@ -567,20 +660,53 @@
             transform: none !important;
             padding: 0 !important;
         }
-        
-        /* مؤشر التحميل الخاص بالـ PDF */
+
         #pdf-loader-box {
             text-align: center;
         }
         #pdf-loader-box h2 {
             color: var(--accent-glow);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        #pdf-loader-box p {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+        #pdf-loader-box .hint {
+            color: rgba(148, 163, 184, 0.85);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+        #pdf-loader-box .small-link {
+            color: var(--accent-glow);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.55);
+        }
+        #pdf-loader-box .small-link:hover {
+            color: #ffffff;
+        }
+
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(56, 189, 248, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-glow);
+            animation: spin 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
 
-    <!-- الرأس العلوي (Header) -->
     <header class="top-header">
         <div class="header-brand">
             Brahim<span>CV</span>
@@ -589,32 +715,42 @@
             <nav class="lang-switcher">
                 <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
                 <button class="lang-btn" onclick="switchLanguage('fr')">FR</button>
-                <button class="lang-btn" onclick="switchLanguage('ar')">عربي</button>
+                <button class="lang-btn" onclick="switchLanguage('ar')">AR</button>
             </nav>
             <button class="btn-tech" onclick="openTechModal()" title="Technology Info">
                 💡 <span class="btn-text">Info</span>
             </button>
-            <button class="btn-pdf" onclick="downloadPDF()" title="Download PDF">
+            <button class="btn-pdf" onclick="openPdfInfoModal();" title="Download PDF">
                 📄 <span class="btn-text">PDF</span>
             </button>
         </div>
     </header>
 
-    <!-- شاشة التحميل العائمة أثناء عمل الـ PDF -->
-    <div id="pdf-loader" class="modal-overlay">
-        <div id="pdf-loader-box" class="modal-box" style="transform: scale(1);">
-            <h2>⏳ Génération du PDF...</h2>
-            <p style="color: var(--text-secondary);">Veuillez patienter quelques secondes.</p>
+    <div id="pdf-loader" class="modal-overlay" onclick="closePdfInfoModalOutside(event)" aria-hidden="true">
+        <div class="modal-box" style="max-width: 500px; text-align: center;">
+            <button class="modal-close" onclick="closePdfInfoModal()">✖</button>
+            <div class="modal-lang en">
+                <h2>📄 PDF - Under Development</h2>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">This feature is currently under development.</p>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">You will be able to download your CV later when it’s ready.</p>
+            </div>
+            <div class="modal-lang fr">
+                <h2>📄 PDF - En cours de développement</h2>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">Cette fonctionnalité est en cours de développement.</p>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Vous pourrez télécharger votre CV plus tard quand ce sera prêt.</p>
+            </div>
+            <div class="modal-lang ar">
+                <h2>📄 PDF - قيد التطوير</h2>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">هذه الخاصية قيد التطوير حالياً.</p>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">ستتمكن من تحميل السيرة الذاتية لاحقاً عندما تصبح جاهزة.</p>
+            </div>
         </div>
     </div>
 
-    <!-- ================================================================= -->
-    <!-- النسخة الإنجليزية -->
-    <!-- ================================================================= -->
     <main id="lang-en" class="lang-container active">
         <header id="hero-en" class="glass-card hero-section reveal-item">
             <div class="hero-image-container">
-                <img src="https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp&background=38bdf8&color=fff&size=200" alt="Profile Photo" class="hero-image">
+                <img src="brahim-aitzaouit-cv.webp" onerror="this.onerror=null; this.src='https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp';" alt="Profile Photo" class="hero-image">
             </div>
             <div class="hero-content">
                 <h1>Brahim Ait Zaouit</h1>
@@ -622,6 +758,9 @@
                 <p>Sidi Mohamed Ben Abdellah University, Fes. Passionate about marketing, sales, and web development (HTML/CSS/JS). I combine scientific curiosity with an entrepreneurial spirit, currently planning to launch my own ready-to-wear clothing brand.</p>
                 <ul class="contact-list">
                     <li><a href="mailto:brahimaitzaouit3@gmail.com">📧 brahimaitzaouit3@gmail.com</a></li>
+                    <li><a href="tel:+212677284521">📞 +212-677-284521</a></li>
+                    <li><a href="https://wa.me/212677284521" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: #25D366; vertical-align: middle; margin-inline-end: 0.25rem;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.42 9.863-9.864.002-2.634-1.02-5.11-2.884-6.978C16.59 1.897 14.116.874 11.48.874 6.046.874 1.624 5.29 1.62 10.733c-.001 1.739.453 3.435 1.316 4.935L1.93 21.17l5.632-1.477zM18.067 14.85c-.33-.165-1.956-.967-2.257-1.077-.302-.11-.522-.165-.742.165-.22.33-.852 1.077-1.044 1.302-.193.224-.386.25-.716.084-1.785-.892-3.052-1.637-4.146-3.513-.29-.497.29-.462.83-1.536.09-.18.044-.338-.022-.472-.066-.134-.522-1.256-.716-1.72-.188-.454-.378-.39-.522-.397-.134-.007-.288-.007-.44-.007-.152 0-.401.057-.61.286-.21.229-.8.781-.8 1.905s.817 2.21 1.01 2.472c.193.264 1.56 2.382 3.778 3.338 1.549.669 2.185.736 2.969.619.474-.071 1.455-.595 1.66-1.17.205-.575.205-1.067.143-1.17-.062-.102-.22-.165-.55-.33z"/></svg>WhatsApp</a></li>
+                    <li><span>📍 Rue Figuigue, Hay Al Amal, Rte de Sefrou, Fes</span></li>
                     <li><span>📅 24/06/2005</span></li>
                     <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 LinkedIn</a></li>
                     <li><a href="https://github.com/aitzaouit" target="_blank">💻 GitHub</a></li>
@@ -684,13 +823,10 @@
         </section>
     </main>
 
-    <!-- ================================================================= -->
-    <!-- النسخة الفرنسية -->
-    <!-- ================================================================= -->
     <main id="lang-fr" class="lang-container">
         <header id="hero-fr" class="glass-card hero-section reveal-item">
             <div class="hero-image-container">
-                <img src="https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp&background=38bdf8&color=fff&size=200" alt="Photo de profil" class="hero-image">
+                <img src="brahim-aitzaouit-cv.webp" onerror="this.onerror=null; this.src='https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp';" alt="Photo de profil" class="hero-image">
             </div>
             <div class="hero-content">
                 <h1>Brahim Ait Zaouit</h1>
@@ -698,6 +834,9 @@
                 <p>Université Sidi Mohamed Ben Abdellah, Fès. Passionné par le marketing, la vente et le développement web statique. Doté d'un esprit d'entreprise, je travaille actuellement sur le lancement de ma propre marque de vêtements prêt-à-porter.</p>
                 <ul class="contact-list">
                     <li><a href="mailto:brahimaitzaouit3@gmail.com">📧 brahimaitzaouit3@gmail.com</a></li>
+                    <li><a href="tel:+212677284521">📞 +212-677-284521</a></li>
+                    <li><a href="https://wa.me/212677284521" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: #25D366; vertical-align: middle; margin-inline-end: 0.25rem;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.42 9.863-9.864.002-2.634-1.02-5.11-2.884-6.978C16.59 1.897 14.116.874 11.48.874 6.046.874 1.624 5.29 1.62 10.733c-.001 1.739.453 3.435 1.316 4.935L1.93 21.17l5.632-1.477zM18.067 14.85c-.33-.165-1.956-.967-2.257-1.077-.302-.11-.522-.165-.742.165-.22.33-.852 1.077-1.044 1.302-.193.224-.386.25-.716.084-1.785-.892-3.052-1.637-4.146-3.513-.29-.497.29-.462.83-1.536.09-.18.044-.338-.022-.472-.066-.134-.522-1.256-.716-1.72-.188-.454-.378-.39-.522-.397-.134-.007-.288-.007-.44-.007-.152 0-.401.057-.61.286-.21.229-.8.781-.8 1.905s.817 2.21 1.01 2.472c.193.264 1.56 2.382 3.778 3.338 1.549.669 2.185.736 2.969.619.474-.071 1.455-.595 1.66-1.17.205-.575.205-1.067.143-1.17-.062-.102-.22-.165-.55-.33z"/></svg>WhatsApp</a></li>
+                    <li><span>📍 Rue Figuigue, Hay Al Amal, Rte de Sefrou, Fès</span></li>
                     <li><span>📅 24/06/2005</span></li>
                     <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 LinkedIn</a></li>
                     <li><a href="https://github.com/aitzaouit" target="_blank">💻 GitHub</a></li>
@@ -760,13 +899,10 @@
         </section>
     </main>
 
-    <!-- ================================================================= -->
-    <!-- النسخة العربية -->
-    <!-- ================================================================= -->
     <main id="lang-ar" class="lang-container">
         <header id="hero-ar" class="glass-card hero-section reveal-item">
             <div class="hero-image-container">
-                <img src="https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp?name=إبراهيم+آيت+زاويت&background=38bdf8&color=fff&size=200" alt="صورة شخصية" class="hero-image">
+                <img src="brahim-aitzaouit-cv.webp" onerror="this.onerror=null; this.src='https://aitzaouit.github.io/my-portfolio/images/brahim-aitzaouit-cv.webp';" alt="صورة شخصية" class="hero-image">
             </div>
             <div class="hero-content">
                 <h1>إبراهيم آيت زاويت</h1>
@@ -774,9 +910,12 @@
                 <p>جامعة سيدي محمد بن عبد الله، فاس. أجمع بين دراسة العلوم وشغفي الكبير بالتسويق، المبيعات، وتطوير الويب. أمتلك روحاً ريادية وأعمل حالياً على التخطيط لإطلاق علامتي التجارية الخاصة للملابس الجاهزة.</p>
                 <ul class="contact-list">
                     <li><a href="mailto:brahimaitzaouit3@gmail.com">📧 brahimaitzaouit3@gmail.com</a></li>
+                    <li><a href="tel:+212677284521">📞 +212-677-284521</a></li>
+                    <li><a href="https://wa.me/212677284521" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: #25D366; vertical-align: middle; margin-inline-end: 0.25rem;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.42 9.863-9.864.002-2.634-1.02-5.11-2.884-6.978C16.59 1.897 14.116.874 11.48.874 6.046.874 1.624 5.29 1.62 10.733c-.001 1.739.453 3.435 1.316 4.935L1.93 21.17l5.632-1.477zM18.067 14.85c-.33-.165-1.956-.967-2.257-1.077-.302-.11-.522-.165-.742.165-.22.33-.852 1.077-1.044 1.302-.193.224-.386.25-.716.084-1.785-.892-3.052-1.637-4.146-3.513-.29-.497.29-.462.83-1.536.09-.18.044-.338-.022-.472-.066-.134-.522-1.256-.716-1.72-.188-.454-.378-.39-.522-.397-.134-.007-.288-.007-.44-.007-.152 0-.401.057-.61.286-.21.229-.8.781-.8 1.905s.817 2.21 1.01 2.472c.193.264 1.56 2.382 3.778 3.338 1.549.669 2.185.736 2.969.619.474-.071 1.455-.595 1.66-1.17.205-.575.205-1.067.143-1.17-.062-.102-.22-.165-.55-.33z"/></svg>واتساب</a></li>
+                    <li><span>📍 زنقة فكيك، حي الأمل، طريق صفرو، فاس</span></li>
                     <li><span>📅 24/06/2005</span></li>
-                    <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 LinkedIn</a></li>
-                    <li><a href="https://github.com/aitzaouit" target="_blank">💻 GitHub</a></li>
+                    <li><a href="https://linkedin.com/in/brahime-aitzaouit" target="_blank">🔗 لينكد إن</a></li>
+                    <li><a href="https://github.com/aitzaouit" target="_blank">💻 غيت هاب</a></li>
                 </ul>
             </div>
         </header>
@@ -836,99 +975,255 @@
         </section>
     </main>
 
-    <!-- تذييل الصفحة -->
     <footer class="cv-footer">
         <p>© 2026 Brahim Ait Zaouit. Built with passion & Code.</p>
     </footer>
 
-    <!-- ================================================================= -->
-    <!-- النافذة المنبثقة للتقنيات (Tech Info Modal) -->
-    <!-- ================================================================= -->
     <div id="techModal" class="modal-overlay" onclick="closeTechModalOutside(event)">
         <div class="modal-box">
             <button class="modal-close" onclick="closeTechModal()">✖</button>
-            
-            <!-- النسخة الإنجليزية للنافذة -->
+
             <div class="modal-lang en">
                 <h2 class="section-title">Behind the Code 👨‍💻</h2>
                 <p>This interactive CV was built using modern 2026 web standards, without heavy frameworks, to ensure maximum performance and creativity.</p>
                 
                 <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Technologies Used:</h3>
                 <ul class="tech-list">
-                    <li><strong>HTML5:</strong> Semantic and accessible structure.</li>
-                    <li><strong>CSS3 (Advanced):</strong> Custom Variables, Fluid Typography <code>clamp()</code>, Flexbox/Grid, and Logical Properties for seamless LTR/RTL support.</li>
-                    <li><strong>Glassmorphism:</strong> UI design trend utilizing <code>backdrop-filter</code> for frosted glass effects.</li>
-                    <li><strong>Vanilla JavaScript (ES6+):</strong> Logic for language switching and modal handling.</li>
-                    <li><strong>Intersection Observer API:</strong> For performant scroll-triggered animations.</li>
-                    <li><strong>html2pdf.js:</strong> Client-side library to export specific DOM elements to PDF securely.</li>
+                    <li>
+                        <div class="tech-icon">🌐</div>
+                        <div class="tech-info">
+                            <strong>HTML5</strong>
+                            <span>Semantic and accessible structure.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">🎨</div>
+                        <div class="tech-info">
+                            <strong>CSS3 (Advanced)</strong>
+                            <span>Custom Variables, Fluid Typography <code>clamp()</code>, Flexbox/Grid, and Logical Properties for LTR/RTL support.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">✨</div>
+                        <div class="tech-info">
+                            <strong>Glassmorphism</strong>
+                            <span>UI design trend utilizing <code>backdrop-filter</code> for frosted glass effects.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">⚡</div>
+                        <div class="tech-info">
+                            <strong>Vanilla JavaScript</strong>
+                            <span>Logic for language switching and modal handling.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">👁️</div>
+                        <div class="tech-info">
+                            <strong>Intersection Observer</strong>
+                            <span>For performant scroll-triggered animations.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">📄</div>
+                        <div class="tech-info">
+                            <strong>html2pdf.js</strong>
+                            <span>Client-side library to export specific DOM elements to PDF.</span>
+                        </div>
+                    </li>
                 </ul>
 
                 <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Development Phases:</h3>
-                <ol style="margin-inline-start: 1.5rem; margin-top: 1rem;">
-                    <li><strong>Architecture:</strong> Designing a unified file structure (HTML+CSS+JS).</li>
-                    <li><strong>Styling:</strong> Applying the futuristic Glassmorphism theme.</li>
-                    <li><strong>i18n (Translation):</strong> Creating isolated <code>&lt;main&gt;</code> tags for EN, FR, AR, controlled dynamically by JS.</li>
-                    <li><strong>PDF Export Feature:</strong> Implementing a background cloning technique to export the French version accurately without disrupting the user view.</li>
+                <ol class="phases-list">
+                    <li>
+                        <div class="tech-info">
+                            <strong>Architecture</strong>
+                            <span>Designing a unified single-file structure (HTML+CSS+JS).</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>Styling</strong>
+                            <span>Applying the premium Glassmorphism theme and custom layouts.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>i18n (Translation)</strong>
+                            <span>Creating isolated containers for EN, FR, AR, dynamically switched.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>PDF Export</strong>
+                            <span>Implementing background DOM cloning to generate pixel-perfect documents.</span>
+                        </div>
+                    </li>
                 </ol>
             </div>
 
-            <!-- النسخة الفرنسية للنافذة -->
             <div class="modal-lang fr">
                 <h2 class="section-title">Derrière le Code 👨‍💻</h2>
                 <p>Ce CV interactif a été conçu en utilisant les standards web modernes de 2026, sans frameworks lourds, pour garantir des performances et une créativité maximales.</p>
                 
                 <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Technologies Utilisées :</h3>
                 <ul class="tech-list">
-                    <li><strong>HTML5 :</strong> Structure sémantique et accessible.</li>
-                    <li><strong>CSS3 (Avancé) :</strong> Variables personnalisées, Typographie fluide <code>clamp()</code>, Propriétés logiques pour une transition LTR/RTL fluide.</li>
-                    <li><strong>Glassmorphisme :</strong> Tendance de conception UI utilisant <code>backdrop-filter</code> pour des effets de verre dépoli.</li>
-                    <li><strong>Vanilla JavaScript (ES6+) :</strong> Logique pour le changement de langue et la gestion de la popup.</li>
-                    <li><strong>Intersection Observer API :</strong> Pour des animations fluides déclenchées par le défilement.</li>
-                    <li><strong>html2pdf.js :</strong> Bibliothèque côté client pour exporter des éléments DOM spécifiques en PDF.</li>
+                    <li>
+                        <div class="tech-icon">🌐</div>
+                        <div class="tech-info">
+                            <strong>HTML5</strong>
+                            <span>Structure sémantique et accessible.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">🎨</div>
+                        <div class="tech-info">
+                            <strong>CSS3 (Avancé)</strong>
+                            <span>Variables, Typographie fluide <code>clamp()</code>, Propriétés logiques pour une transition LTR/RTL.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">✨</div>
+                        <div class="tech-info">
+                            <strong>Glassmorphisme</strong>
+                            <span>Tendance UI utilisant <code>backdrop-filter</code> pour des effets de verre.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">⚡</div>
+                        <div class="tech-info">
+                            <strong>Vanilla JavaScript</strong>
+                            <span>Logique pour le changement de langue et la gestion de la popup.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">👁️</div>
+                        <div class="tech-info">
+                            <strong>Intersection Observer</strong>
+                            <span>Pour des animations fluides déclenchées par le défilement.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">📄</div>
+                        <div class="tech-info">
+                            <strong>html2pdf.js</strong>
+                            <span>Bibliothèque côté client pour exporter en PDF.</span>
+                        </div>
+                    </li>
                 </ul>
 
                 <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">Phases de Développement :</h3>
-                <ol style="margin-inline-start: 1.5rem; margin-top: 1rem;">
-                    <li><strong>Architecture :</strong> Conception d'une structure de fichier unifiée (HTML+CSS+JS).</li>
-                    <li><strong>Design :</strong> Application du thème futuriste Glassmorphism.</li>
-                    <li><strong>i18n (Traduction) :</strong> Création de balises <code>&lt;main&gt;</code> isolées pour EN, FR, AR, contrôlées dynamiquement.</li>
-                    <li><strong>Fonctionnalité d'export PDF :</strong> Implémentation d'une technique de clonage en arrière-plan pour exporter la version française sans perturber la vue de l'utilisateur.</li>
+                <ol class="phases-list">
+                    <li>
+                        <div class="tech-info">
+                            <strong>Architecture</strong>
+                            <span>Conception d'une structure de fichier unifiée (HTML+CSS+JS).</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>Design</strong>
+                            <span>Application du thème futuriste Glassmorphism.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>i18n (Traduction)</strong>
+                            <span>Création de balises isolées pour EN, FR, AR.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>Export PDF</strong>
+                            <span>Implémentation d'un clonage en arrière-plan pour l'exportation.</span>
+                        </div>
+                    </li>
                 </ol>
             </div>
 
-            <!-- النسخة العربية للنافذة -->
             <div class="modal-lang ar">
                 <h2 class="section-title">ما وراء الكود 👨‍💻</h2>
                 <p>تم بناء هذه السيرة الذاتية التفاعلية باستخدام أحدث معايير الويب لعام 2026، بدون استخدام أطر عمل (Frameworks) ثقيلة، لضمان أقصى درجات الأداء والإبداع.</p>
                 
                 <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">التقنيات المستخدمة:</h3>
                 <ul class="tech-list">
-                    <li><strong>HTML5:</strong> بناء هيكل دلالي يدعم سهولة الوصول.</li>
-                    <li><strong>CSS3 (متقدم):</strong> متغيرات النظام (Variables)، الخطوط المرنة <code>clamp()</code>، الخصائص المنطقية (Logical Properties) لدعم التبديل السلس بين اليمين واليسار (LTR/RTL).</li>
-                    <li><strong>Glassmorphism:</strong> تأثيرات الزجاج الشفاف باستخدام <code>backdrop-filter</code> لبناء واجهة عصرية.</li>
-                    <li><strong>Vanilla JavaScript (ES6+):</strong> البرمجة الوظيفية للتحكم في تبديل اللغات والنوافذ المنبثقة.</li>
-                    <li><strong>Intersection Observer API:</strong> نظام مراقبة لإنشاء تأثيرات حركية عند النزول في الصفحة بأداء عالي.</li>
-                    <li><strong>html2pdf.js:</strong> مكتبة لتصدير أجزاء محددة من الصفحة إلى ملف PDF بجودة عالية ودون تشويه.</li>
+                    <li>
+                        <div class="tech-icon">🌐</div>
+                        <div class="tech-info">
+                            <strong>HTML5</strong>
+                            <span>بناء هيكل دلالي يدعم سهولة الوصول.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">🎨</div>
+                        <div class="tech-info">
+                            <strong>CSS3 (متقدم)</strong>
+                            <span>متغيرات النظام، الخطوط المرنة <code>clamp()</code>، الخصائص المنطقية للتبديل السلس LTR/RTL.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">✨</div>
+                        <div class="tech-info">
+                            <strong>Glassmorphism</strong>
+                            <span>تأثيرات الزجاج الشفاف باستخدام <code>backdrop-filter</code>.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">⚡</div>
+                        <div class="tech-info">
+                            <strong>Vanilla JavaScript</strong>
+                            <span>البرمجة الوظيفية للتحكم في اللغات والنوافذ.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">👁️</div>
+                        <div class="tech-info">
+                            <strong>Intersection Observer</strong>
+                            <span>مراقبة لإنشاء تأثيرات حركية عند النزول.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-icon">📄</div>
+                        <div class="tech-info">
+                            <strong>html2pdf.js</strong>
+                            <span>مكتبة لتصدير أجزاء محددة إلى ملف PDF.</span>
+                        </div>
+                    </li>
                 </ul>
 
                 <h3 style="color: var(--accent-glow); margin-top: 1.5rem;">مراحل التطوير:</h3>
-                <ol style="margin-inline-start: 1.5rem; margin-top: 1rem; padding-inline-start: 1.5rem;">
-                    <li><strong>الهندسة (Architecture):</strong> تصميم هيكل موحد (HTML+CSS+JS) داخل ملف واحد.</li>
-                    <li><strong>التصميم (Styling):</strong> تطبيق سمة Glassmorphism العصرية.</li>
-                    <li><strong>تعدد اللغات (i18n):</strong> إنشاء حاويات <code>&lt;main&gt;</code> مستقلة لكل لغة والتحكم فيها ديناميكيًا عبر جافاسكريبت.</li>
-                    <li><strong>ميزة تصدير PDF:</strong> برمجة تقنية "الاستنساخ المخفي" لتصدير النسخة الفرنسية بدقة متناهية دون تعطيل واجهة المستخدم.</li>
+                <ol class="phases-list">
+                    <li>
+                        <div class="tech-info">
+                            <strong>الهندسة البرمجية</strong>
+                            <span>تصميم هيكل موحد في ملف واحد (HTML+CSS+JS) لتسهيل التحميل.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>التصميم الإبداعي</strong>
+                            <span>تطبيق سمة Glassmorphism العصرية والألوان المتناسقة الجذابة.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>تعدد اللغات (i18n)</strong>
+                            <span>تطوير نظام تبديل سلس يدعم اتجاهات RTL و LTR ديناميكياً.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-info">
+                            <strong>تصدير PDF</strong>
+                            <span>تطوير ميزة استنساخ DOM المخفي لتصدير مستندات دقيقة وعالية الوضوح.</span>
+                        </div>
+                    </li>
                 </ol>
             </div>
         </div>
     </div>
 
-    <!-- ================================================================= -->
-    <!-- ملف جافاسكريبت (Vanilla JavaScript) -->
-    <!-- ================================================================= -->
     <script>
-        /**
-         * دالة تبديل اللغة
-         */
+        
         function switchLanguage(lang) {
             const buttons = document.querySelectorAll('.lang-btn');
             buttons.forEach(btn => {
@@ -961,9 +1256,6 @@
             }
         }
 
-        /**
-         * Intersection Observer (تأثيرات حركية عند النزول)
-         */
         const observerOptions = {
             root: null,
             rootMargin: '0px',
@@ -993,70 +1285,134 @@
             resetAnimations();
         });
 
-        /**
-         * دالة تحميل السيرة الذاتية بصيغة PDF
-         */
-        function downloadPDF() {
-            // إظهار شاشة الانتظار
+        function openPdfInfoModal() {
             const loader = document.getElementById('pdf-loader');
-            loader.classList.add('active');
+            if (loader) {
+                loader.classList.add('active');
+            }
+            document.body.style.overflow = 'hidden';
+        }
 
-            const frElement = document.getElementById('lang-fr');
-            const clone = frElement.cloneNode(true);
+        function closePdfInfoModal() {
+            const loader = document.getElementById('pdf-loader');
+            if (loader) {
+                loader.classList.remove('active');
+            }
+            document.body.style.overflow = 'auto';
+        }
+
+        function closePdfInfoModalOutside(event) {
+            if (event.target.id === 'pdf-loader') {
+                closePdfInfoModal();
+            }
+        }
+
+        async function downloadPDF() {
             
-            // إصلاح لتجنب انعكاس النصوص
-            clone.setAttribute('dir', 'ltr');
-            clone.setAttribute('lang', 'fr');
+            const loader = document.getElementById('pdf-loader');
+            if (loader) {
+                loader.classList.add('active');
+            }
+
+            const currentLang = document.documentElement.getAttribute('lang') || 'en';
+            const activeElement = document.getElementById(`lang-${currentLang}`);
+            if (!activeElement) {
+                if (loader) loader.classList.remove('active');
+                return;
+            }
+            
+            const clone = activeElement.cloneNode(true);
+
+            clone.style.display = 'block';
+            clone.style.opacity = '1';
+            clone.style.transform = 'none';
+            clone.style.visibility = 'visible';
+            clone.style.height = 'auto';
+            clone.style.width = '100%';
+            clone.style.padding = '2rem'; 
+
+            if (currentLang === 'ar') {
+                clone.setAttribute('dir', 'rtl');
+                clone.style.direction = 'rtl';
+                clone.style.textAlign = 'right';
+            } else {
+                clone.setAttribute('dir', 'ltr');
+                clone.style.direction = 'ltr';
+                clone.style.textAlign = 'left';
+            }
+            clone.setAttribute('lang', currentLang);
+
+            const revealItems = clone.querySelectorAll('.reveal-item');
+            revealItems.forEach(item => {
+                item.classList.remove('reveal-item');
+                item.classList.add('visible');
+                item.style.opacity = '1';
+                item.style.transform = 'none';
+                item.style.transition = 'none';
+            });
+
+            const overlaysInClone = clone.querySelectorAll('.modal-overlay, #pdf-loader');
+            overlaysInClone.forEach(o => o.remove());
 
             const tempContainer = document.createElement('div');
             tempContainer.id = 'pdf-temp-container';
             tempContainer.appendChild(clone);
-            
-            // إزالة جميع فئات الإخفاء والحركة من النسخة المستنسخة
-            const revealItems = clone.querySelectorAll('.reveal-item');
-            revealItems.forEach(item => {
-                item.classList.remove('reveal-item');
-                item.classList.add('visible'); 
-                item.style.opacity = '1';
-                item.style.transform = 'none';
-                item.style.transition = 'none'; 
-            });
+
+            tempContainer.style.position = 'fixed';
+            tempContainer.style.top = '0';
+            tempContainer.style.left = '0';
+            tempContainer.style.width = '1000px'; 
+            tempContainer.style.height = 'auto';
+            tempContainer.style.zIndex = '-9999';
+            tempContainer.style.pointerEvents = 'none';
 
             document.body.appendChild(tempContainer);
 
-            // منع النزول في الصفحة الأصلية أثناء إنشاء الملف
             document.body.style.overflow = 'hidden';
 
-            // تأخير 500 ملي ثانية للسماح للمتصفح برسم العنصر بشكل كامل أسفل شاشة الانتظار
-            setTimeout(() => {
-                const opt = {
-                    margin:       0, // الحواف تم إعدادها بالـ CSS الداخلي
-                    filename:     'CV_Brahim_Ait_Zaouit_FR.pdf',
-                    image:        { type: 'jpeg', quality: 0.98 },
-                    html2canvas:  { scale: 2, useCORS: true, letterRendering: true, windowWidth: 1000 }, 
-                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                    pagebreak:    { mode: ['css', 'legacy'] } 
-                };
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+            } catch (_) {}
 
-                html2pdf().set(opt).from(tempContainer).save().then(() => {
-                    // التنظيف بعد الانتهاء بنجاح
-                    document.body.removeChild(tempContainer);
-                    loader.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                }).catch(err => {
-                    // في حال وقوع خطأ
-                    console.error("PDF Generation Error: ", err);
-                    document.body.removeChild(tempContainer);
-                    loader.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                    alert("عذراً، حدث خطأ أثناء إنشاء ملف الـ PDF.");
-                });
-            }, 500);
+            const opt = {
+                margin:       10, 
+                filename:     `CV_Brahim_Ait_Zaouit_${currentLang.toUpperCase()}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  {
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true,
+                    windowWidth: 1000,
+                    logging: false,
+                    x: 0,
+                    y: 0,
+                    scrollX: 0,
+                    scrollY: 0
+                },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(clone).save().then(() => {
+                document.body.removeChild(tempContainer);
+                if (loader) loader.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }).catch(err => {
+                console.error("PDF Generation Error: ", err);
+                const container = document.getElementById('pdf-temp-container');
+                if (container) {
+                    document.body.removeChild(container);
+                }
+                if (loader) loader.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                alert(currentLang === 'ar' ? 'عذراً، حدث خطأ أثناء إنشاء ملف الـ PDF.' : 
+                      currentLang === 'fr' ? 'Désolé, une erreur est survenue lors de la génération du PDF.' :
+                      'Sorry, an error occurred while generating the PDF.');
+            });
         }
 
-        /**
-         * دوال التحكم في النافذة المنبثقة (Tech Modal)
-         */
         function openTechModal() {
             document.getElementById('techModal').classList.add('active');
             document.body.style.overflow = 'hidden';
